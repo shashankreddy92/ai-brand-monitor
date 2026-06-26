@@ -1,7 +1,7 @@
 from fastapi import FastAPI, Form
 from fastapi.templating import Jinja2Templates
 from starlette.requests import Request
-
+from services.ai_service import summarize_articles
 from services.news_service import get_news
 
 app = FastAPI()
@@ -25,11 +25,14 @@ def analyze(
 
     articles = get_news(brand)
 
+    summary = summarize_articles(articles)
+
     return templates.TemplateResponse(
-        request=request,
-        name="dashboard.html",
-        context={
-            "brand": brand,
-            "articles": articles
-        }
-    )
+    request=request,
+    name="dashboard.html",
+    context={
+        "brand": brand,
+        "articles": articles,
+        "summary": summary
+    }
+)

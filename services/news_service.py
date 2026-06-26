@@ -18,8 +18,14 @@ def get_news(brand):
         f"&apiKey={API_KEY}"
     )
 
-    response = requests.get(url)
+    try:
+        response = requests.get(url, timeout=10)
+        response.raise_for_status()
 
-    data = response.json()
+        data = response.json()
 
-    return data.get("articles", [])
+        return data.get("articles", [])
+
+    except requests.exceptions.RequestException as e:
+        print(f"News API Error: {e}")
+        return []
